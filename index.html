@@ -73,21 +73,76 @@
       margin-bottom: 12px;
     }
 
-    .names {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.6rem, 11vw, 3.6rem);
-      color: var(--maroon);
-      line-height: 1.15;
-      margin: 8px 0;
+    @keyframes nameReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.95);
+        letter-spacing: 0.24em;
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        letter-spacing: 0.14em;
+      }
     }
 
-    .amp {
+    @keyframes goldSweep {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .names {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(1.85rem, 7.2vw, 2.55rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      line-height: 1.25;
+      margin: 10px 0;
+    }
+
+    .names span {
+      display: inline-block;
+      animation: nameReveal 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .names .amp {
       display: block;
       font-family: 'Cinzel', serif;
-      font-size: 1.1rem;
+      font-size: 1rem;
+      letter-spacing: 0.28em;
       color: var(--gold);
-      letter-spacing: 0.2em;
-      margin: 4px 0;
+      margin: 6px 0;
+      animation: nameReveal 1s ease both;
+      animation-delay: 0.2s;
+    }
+
+    #groomName {
+      animation-delay: 0.05s;
+    }
+
+    #brideName {
+      animation-delay: 0.45s;
+    }
+
+    .names.shimmer #groomName,
+    .names.shimmer #brideName {
+      background: linear-gradient(90deg, var(--maroon) 0%, #d49b3b 48%, var(--maroon) 100%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation:
+        nameReveal 1.15s cubic-bezier(0.22, 1, 0.36, 1) both,
+        goldSweep 3.8s ease-in-out infinite;
+    }
+
+    .names.shimmer #groomName {
+      animation-delay: 0.05s, 1.1s;
+    }
+
+    .names.shimmer #brideName {
+      animation-delay: 0.45s, 1.45s;
     }
 
     .divider {
@@ -207,7 +262,7 @@
       <div class="eyebrow">Shubh Vivah</div>
       <p class="muted" id="blessingText"></p>
       <div class="divider"></div>
-      <h1 class="names">
+      <h1 class="names shimmer">
         <span id="groomName"></span>
         <span class="amp">&amp;</span>
         <span id="brideName"></span>
@@ -269,29 +324,33 @@
       calendarStartISO: "2027-01-16T10:00:00+05:30",
       calendarEndISO: "2027-01-19T23:59:00+05:30",
 
-      mainVenueName: "Soni Marriage Garden, Chhapiheda",
-      mainMapsUrl: "https://www.google.com/maps/search/?api=1&query=Soni+Marriage+Garden+Chhapiheda",
+      mainVenueName: "Soni Marriage Garden, Chhapiheda (VCRW+JM5)",
+      mainMapsUrl: "https://www.google.com/maps/search/?api=1&query=VCRW%2BJM5%20Sony%20marriage%20garden%2C%20Chhapiheda%2C%20Madhya%20Pradesh%20465689",
 
       events: [
         {
           title: "Mata Puja",
           time: "16 January 2027 • 10:00 AM",
           venue: "Soni Marriage Garden, Chhapiheda",
+          mapsUrl: "https://www.google.com/maps/search/?api=1&query=VCRW%2BJM5%20Sony%20marriage%20garden%2C%20Chhapiheda%2C%20Madhya%20Pradesh%20465689"
         },
         {
           title: "Haldi",
           time: "17 January 2027 • 04:00 PM",
           venue: "Soni Marriage Garden, Chhapiheda",
+          mapsUrl: "https://www.google.com/maps/search/?api=1&query=VCRW%2BJM5%20Sony%20marriage%20garden%2C%20Chhapiheda%2C%20Madhya%20Pradesh%20465689"
         },
         {
           title: "Mahila Sangeet",
           time: "17 January 2027 • 07:00 PM",
           venue: "Soni Marriage Garden, Chhapiheda",
+          mapsUrl: "https://www.google.com/maps/search/?api=1&query=VCRW%2BJM5%20Sony%20marriage%20garden%2C%20Chhapiheda%2C%20Madhya%20Pradesh%20465689"
         },
         {
           title: "Tilak",
           time: "18 January 2027 • 11:00 AM",
           venue: "Machalpur",
+          mapsUrl: "https://www.google.com/maps/search/?api=1&query=Machalpur%2C%20Madhya%20Pradesh"
         }
       ],
 
