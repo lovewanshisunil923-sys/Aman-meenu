@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aman Vyas &amp; Meenu Mandloi | Wedding Invitation</title>
+
+  <meta property="og:title" content="Aman Vyas &amp; Meenu Mandloi — Wedding Invitation" />
+  <meta property="og:description" content="Shubh Vivah celebrations from 16 to 19 January 2027 at Soni Marriage Garden, Chhapiheda." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f6efe2;
+      --bg-card: rgba(255, 250, 240, 0.8);
+      --gold: #a67c37;
+      --maroon: #6e2626;
+      --text: #3a2a1e;
+      --muted: #6f5a47;
+      --border: rgba(166, 124, 55, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top, rgba(214, 179, 114, 0.24), transparent 55%),
+        radial-gradient(circle at bottom, rgba(110, 38, 38, 0.12), transparent 50%),
+        var(--bg);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .frame {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px 22px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(74, 48, 22, 0.08);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .om { font-size: 2rem; color: var(--maroon); margin-bottom: 6px; }
+
+    .eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.6rem, 11vw, 3.6rem);
+      color: var(--maroon);
+      line-height: 1.15;
+      margin: 8px 0;
+    }
+
+    .amp {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      margin: 4px 0;
+    }
+
+    .divider {
+      width: 90px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 16px auto;
+    }
+
+    h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.14em;
+      color: var(--maroon);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    p { font-size: 1.12rem; line-height: 1.6; color: var(--text); }
+    .muted { color: var(--muted); font-size: 1rem; }
+
+    .date-pill {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 18px;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      color: var(--maroon);
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .time-box {
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 6px;
+    }
+
+    .time-box .num {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--maroon);
+      display: block;
+    }
+
+    .time-box .lbl {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--maroon);
+      background: var(--maroon);
+      color: #fffaf0;
+      text-decoration: none;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn.outline { background: transparent; color: var(--maroon); }
+    .btn:hover { transform: translateY(-1px); opacity: 0.92; }
+
+    .event-item {
+      padding: 16px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .event-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .event-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      color: var(--maroon);
+      letter-spacing: 0.1em;
+    }
+
+    .event-meta { margin-top: 4px; font-size: 1.05rem; color: var(--text); }
+    .lotus { font-size: 1.4rem; margin: 8px 0 4px; color: var(--gold); }
+    .footer-note { font-size: 1rem; color: var(--muted); margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <!-- HERO -->
+    <section class="card visible">
+      <div class="om">ॐ</div>
+      <div class="eyebrow">Shubh Vivah</div>
+      <p class="muted" id="blessingText"></p>
+      <div class="divider"></div>
+      <h1 class="names">
+        <span id="groomName"></span>
+        <span class="amp">&amp;</span>
+        <span id="brideName"></span>
+      </h1>
+      <div class="date-pill" id="heroDate"></div>
+      <div class="lotus">❁</div>
+      <p class="muted" id="mainVenueText"></p>
+      <div class="btn-row" style="margin-top:12px;">
+        <a class="btn outline" id="heroMapsBtn" target="_blank" rel="noopener">Venue Location (Maps)</a>
+      </div>
+    </section>
+
+    <!-- SAVE THE DATE & COUNTDOWN -->
+    <section class="card">
+      <div class="eyebrow">Save the Date</div>
+      <h2 id="countdownTitle">Counting Down to 18 Jan 2027</h2>
+      <div class="countdown">
+        <div class="time-box"><span class="num" id="days">00</span><span class="lbl">Days</span></div>
+        <div class="time-box"><span class="num" id="hours">00</span><span class="lbl">Hours</span></div>
+        <div class="time-box"><span class="num" id="minutes">00</span><span class="lbl">Mins</span></div>
+        <div class="time-box"><span class="num" id="seconds">00</span><span class="lbl">Secs</span></div>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn" id="googleCalBtn" target="_blank" rel="noopener">Google Calendar</a>
+        <button class="btn outline" id="appleCalBtn" type="button">Apple Calendar</button>
+      </div>
+    </section>
+
+    <!-- EVENTS & VENUE -->
+    <section class="card">
+      <div class="eyebrow">Wedding Events</div>
+      <h2>Celebration Schedule</h2>
+      <div id="eventsList"></div>
+    </section>
+
+    <!-- RSVP & SHARE -->
+    <section class="card">
+      <div class="eyebrow">With Warm Regards</div>
+      <h2>We Look Forward to Seeing You</h2>
+      <p id="rsvpText"></p>
+      <div class="btn-row">
+        <a class="btn" id="rsvpBtn" target="_blank" rel="noopener">RSVP on WhatsApp</a>
+        <button class="btn outline" id="shareBtn" type="button">Share Invite</button>
+        <button class="btn outline" id="replayBtn" type="button">Back to Top</button>
+      </div>
+      <p class="footer-note" id="familySignoff"></p>
+    </section>
+  </main>
+
+  <script>
+    const CONFIG = {
+      groomName: "Aman Vyas",
+      brideName: "Meenu Mandloi",
+      blessingText: "With divine blessings and love, we cordially invite you to join the wedding celebrations.",
+
+      weddingDateISO: "2027-01-18T11:00:00+05:30",
+      displayDate: "16 – 19 January 2027 • Main Day: 18 January 2027",
+      calendarStartISO: "2027-01-16T10:00:00+05:30",
+      calendarEndISO: "2027-01-19T23:59:00+05:30",
+
+      mainVenueName: "Soni Marriage Garden, Chhapiheda",
+      mainMapsUrl: "https://www.google.com/maps/search/?api=1&query=Soni+Marriage+Garden+Chhapiheda",
+
+      events: [
+        {
+          title: "Mata Puja",
+          time: "16 January 2027 • 10:00 AM",
+          venue: "Soni Marriage Garden, Chhapiheda",
+        },
+        {
+          title: "Haldi",
+          time: "17 January 2027 • 04:00 PM",
+          venue: "Soni Marriage Garden, Chhapiheda",
+        },
+        {
+          title: "Mahila Sangeet",
+          time: "17 January 2027 • 07:00 PM",
+          venue: "Soni Marriage Garden, Chhapiheda",
+        },
+        {
+          title: "Tilak",
+          time: "18 January 2027 • 11:00 AM",
+          venue: "Machalpur",
+        }
+      ],
+
+      rsvpWhatsAppNumber: "919893000887",
+      rsvpText: "Aapki upasthiti humare liye sabse bada uphaar hogi. Kripya apni confirmation WhatsApp par dein.",
+      familySignoff: "— Vyas Family"
+    };
+
+    document.getElementById("groomName").textContent = CONFIG.groomName;
+    document.getElementById("brideName").textContent = CONFIG.brideName;
+    document.getElementById("blessingText").textContent = CONFIG.blessingText;
+    document.getElementById("heroDate").textContent = CONFIG.displayDate;
+    document.getElementById("mainVenueText").textContent = CONFIG.mainVenueName;
+    document.getElementById("heroMapsBtn").href = CONFIG.mainMapsUrl;
+    document.getElementById("rsvpText").textContent = CONFIG.rsvpText;
+    document.getElementById("familySignoff").textContent = CONFIG.familySignoff;
+
+    const eventsList = document.getElementById("eventsList");
+    CONFIG.events.forEach(ev => {
+      const div = document.createElement("div");
+      div.className = "event-item";
+      div.innerHTML = `
+        <div class="event-title">${ev.title}</div>
+        <div class="event-meta">${ev.time}</div>
+        <div class="muted">${ev.venue}</div>
+        <div class="btn-row" style="margin-top:10px;">
+          <a class="btn outline" href="${ev.mapsUrl}" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
+      `;
+      eventsList.appendChild(div);
+    });
+
+    const targetTime = new Date(CONFIG.weddingDateISO).getTime();
+    function updateCountdown() {
+      const diff = targetTime - Date.now();
+      if (diff <= 0) {
+        document.getElementById("countdownTitle").textContent = "Celebrations Have Begun!";
+        ["days", "hours", "minutes", "seconds"].forEach(id => document.getElementById(id).textContent = "00");
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById("days").textContent = String(d).padStart(2, "0");
+      document.getElementById("hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function toICSDate(iso) {
+      return new Date(iso).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    }
+    const calTitle = `${CONFIG.groomName} & ${CONFIG.brideName} Wedding`;
+    const calDetails = `Wedding celebrations (16–19 Jan 2027). Main day: 18 January 2027.`;
+    const startICS = toICSDate(CONFIG.calendarStartISO);
+    const endICS = toICSDate(CONFIG.calendarEndISO);
+
+    document.getElementById("googleCalBtn").href =
+      `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(calTitle)}&dates=${startICS}/${endICS}&details=${encodeURIComponent(calDetails)}&location=${encodeURIComponent(CONFIG.mainVenueName)}`;
+
+    document.getElementById("appleCalBtn").addEventListener("click", () => {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Wedding Invite//EN",
+        "BEGIN:VEVENT",
+        `DTSTART:${startICS}`,
+        `DTEND:${endICS}`,
+        `SUMMARY:${calTitle}`,
+        `DESCRIPTION:${calDetails}`,
+        `LOCATION:${CONFIG.mainVenueName}`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "aman-meenu-wedding.ics";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    const rsvpMsg = `Namaste! Main ${CONFIG.groomName} & ${CONFIG.brideName} ki shaadi (16–19 Jan 2027) ke liye RSVP confirm kar raha/rahi hoon.`;
+    document.getElementById("rsvpBtn").href =
+      `https://wa.me/${CONFIG.rsvpWhatsAppNumber}?text=${encodeURIComponent(rsvpMsg)}`;
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const shareData = {
+        title: calTitle,
+        text: `You are invited to the wedding of ${CONFIG.groomName} & ${CONFIG.brideName} (16–19 Jan 2027)!`,
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try { await navigator.share(shareData); } catch (e) {}
+      } else {
+        await navigator.clipboard.writeText(window.location.href);
+        alert("Invitation link copy ho gaya!");
+      }
+    });
+
+    document.getElementById("replayBtn").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".card").forEach(card => observer.observe(card));
+  </script>
+</body>
+</html>
